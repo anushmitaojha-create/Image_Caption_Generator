@@ -1,6 +1,7 @@
 import os
 import tempfile
 from pathlib import Path
+from huggingface_hub import hf_hub_download
 import streamlit as st
 from PIL import Image, UnidentifiedImageError
 from image_caption_generator import (
@@ -20,6 +21,22 @@ st.write("Upload an image to generate a caption using an InceptionV3 image encod
 @st.cache_resource(show_spinner="Loading trained model...")
 def load_components():
     paths = artifact_paths(LIMIT_IMAGES)
+
+    paths["model"] = Path(hf_hub_download(
+        repo_id="anushmita/image-caption-generator",
+        filename="caption_model_full.keras"
+    ))
+
+    paths["tokenizer"] = Path(hf_hub_download(
+        repo_id="anushmita/image-caption-generator",
+        filename="tokenizer_full.pkl"
+    ))
+
+    paths["metadata"] = Path(hf_hub_download(
+        repo_id="anushmita/image-caption-generator",
+        filename="metadata_full.pkl"
+    ))
+
     model, tokenizer, metadata = load_trained_components(paths)
     extractor = build_feature_extractor()
     return paths, model, tokenizer, metadata, extractor
