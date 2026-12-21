@@ -191,7 +191,7 @@ def data_generator(captions, features, tokenizer, max_len, batch_size):
                 seq = tokenizer.texts_to_sequences([caption])[0]
                 for i in range(1, len(seq)):
                     xs_img.append(features[image_id])
-                    xs_seq.append(pad_sequences([seq[:i]], maxlen=max_len)[0])
+                    xs_seq.append(pad_sequences([seq[:i]], maxlen=max_len, padding="post")[0])
                     ys.append(seq[i])
             if xs_img:
                 yield (np.asarray(xs_img, np.float32), np.asarray(xs_seq, np.int32)), np.asarray(ys, np.int32)
@@ -271,7 +271,7 @@ def blocked_token_ids(tokenizer):
 
 
 def predict_next(model, feature, sequence, tokenizer, max_len, min_words):
-    padded = pad_sequences([sequence], maxlen=max_len)
+    padded = pad_sequences([sequence], maxlen=max_len, padding="post")
     prediction = model.predict((feature.reshape(1, -1), padded), verbose=0)[0].copy()
     for token_id in blocked_token_ids(tokenizer):
         if token_id < len(prediction):
