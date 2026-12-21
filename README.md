@@ -213,7 +213,7 @@ https://github.com/anushmitaojha-create/Image_Caption_Generator
 https://huggingface.co/anushmita/image-caption-generator
 
 **Live Demo:**  
-[Add your Streamlit application URL here]
+https://imagecaptiongenerator-dupmmeyobyvzjbnmgmbqbk.streamlit.app/
 
 ## Running the Project Locally
 
