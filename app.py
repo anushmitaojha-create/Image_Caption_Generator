@@ -66,7 +66,7 @@ if uploaded:
                 st.success(result["beam"]["caption"].capitalize() or "No caption generated.")
                 st.caption("Greedy selects the next word with the highest probability. Beam Search compares several candidate sequences.")
             except FileNotFoundError as exc:
-                st.error(f"{exc}\n\nTrain the model first and check the artifacts folder.")
+                st.error(f"Could not find the trained model files on Hugging Face: {exc}")
             except Exception as exc:
                 st.error(f"Could not generate a caption: {exc}")
             finally:
